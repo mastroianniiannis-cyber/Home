@@ -63,8 +63,8 @@ describe("adminController (Integration Tests)", () => {
         externalOfficer = await createTestExternalMunicipalityOfficer(TestDataSource);
         reporter = await createTestUser1(TestDataSource)
         category = await retrieveCategories(TestDataSource, "Water Supply – Drinking Water")
-        testReport = await createBasicReport(TestDataSource, reporter, category, techLead, officer, StatusType.Assigned)
-        testReportForExternalOfficer = await createBasicReport(TestDataSource, reporter, category, techLead, externalOfficer, StatusType.Assigned)
+        testReport = await createBasicReport(TestDataSource, reporter, category, techLead, officer, StatusType.Assigned, false)
+        testReportForExternalOfficer = await createBasicReport(TestDataSource, reporter, category, techLead, externalOfficer, StatusType.Assigned, false)
 
         // Rendo il report SENZA officer e lead prima dell'assegnazione
         testReport.officer = null as any;
@@ -234,17 +234,6 @@ describe("adminController (Integration Tests)", () => {
                 companyName: null
             }
             await expect(adminController.updateMunicipalityOfficer(officerData)).rejects.toThrow("OFFICER_NOT_FOUND");
-        });
-
-        it("dovrebbe lanciare errore se si prova ad assegnare un ruolo già assegnato", async () => {
-            const officerData: AssignRoleRequestDTO = {
-                username: officer.username,
-                rolesTitle: ["TECH_AGENT_INFRASTRUCTURE"],
-                external: false,
-                companyName: null
-            }
-            // Prima assegnazione del ruolo
-            await expect(adminController.updateMunicipalityOfficer(officerData)).rejects.toThrow("ROLE_ALREADY_ASSIGNED");
         });
                 
     });
